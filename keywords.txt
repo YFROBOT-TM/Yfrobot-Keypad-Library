@@ -8,12 +8,106 @@ begin	KEYWORD2
 Tick	KEYWORD2
 Pressed	KEYWORD2
 Holding	KEYWORD2
+LongPressed	KEYWORD2
 Released	KEYWORD2
 Idle	KEYWORD2
 GetKeyState	KEYWORD2
-GetCurrentPressedKey	KEYWORD2
+GetPressedKey	KEYWORD2
+GetPressedKeyCode	KEYWORD2
+KeyCodeToChar	KEYWORD2
+CharToKeyCode	KEYWORD2
 SetMode	KEYWORD2
 GetMode	KEYWORD2
+
+# 密码功能
+YFKeypadPassword	KEYWORD1
+SetPassword	KEYWORD2
+GetPassword	KEYWORD2
+SetMaxLength	KEYWORD2
+GetMaxLength	KEYWORD2
+GetLength	KEYWORD2
+GetText	KEYWORD2
+IsFull	KEYWORD2
+IsOK	KEYWORD2
+Update	KEYWORD2
+Clear	KEYWORD2
+BeginChange	KEYWORD2
+CancelChange	KEYWORD2
+IsChanging	KEYWORD2
+GetChangeStep	KEYWORD2
+GetState	KEYWORD2
+GetHint	KEYWORD2
+
+# 计算器功能
+YFKeypadCalculator	KEYWORD1
+GetDisplay	KEYWORD2
+GetValue	KEYWORD2
+IsError	KEYWORD2
+SetMaxDigits	KEYWORD2
+GetMaxDigits	KEYWORD2
+GetLastResult	KEYWORD2
+
+# 常量定义 - 键值编号
+CodeNone	LITERAL1
+Code1	LITERAL1
+Code2	LITERAL1
+Code3	LITERAL1
+Code4	LITERAL1
+Code5	LITERAL1
+Code6	LITERAL1
+Code7	LITERAL1
+Code8	LITERAL1
+Code9	LITERAL1
+Code0	LITERAL1
+CodeAsterisk	LITERAL1
+CodeNumberSign	LITERAL1
+CodeA	LITERAL1
+CodeB	LITERAL1
+CodeC	LITERAL1
+CodeD	LITERAL1
+
+# 常量定义 - 密码输入结果
+ResNone	LITERAL1
+ResInput	LITERAL1
+ResBackspace	LITERAL1
+ResClear	LITERAL1
+ResOK	LITERAL1
+ResError	LITERAL1
+ResFull	LITERAL1
+ResEmpty	LITERAL1
+ResOldOK	LITERAL1
+ResOldError	LITERAL1
+ResNewOK	LITERAL1
+ResMismatch	LITERAL1
+ResChanged	LITERAL1
+
+# 常量定义 - 密码简化状态
+StaIdle	LITERAL1
+StaInputting	LITERAL1
+StaUnlocked	LITERAL1
+StaWrong	LITERAL1
+StaFull	LITERAL1
+StaChangeOld	LITERAL1
+StaChangeOldWrong	LITERAL1
+StaChangeNew	LITERAL1
+StaChangeMismatch	LITERAL1
+StaChanged	LITERAL1
+
+# 常量定义 - 密码修改步骤
+ChgIdle	LITERAL1
+ChgOld	LITERAL1
+ChgNew	LITERAL1
+ChgConfirm	LITERAL1
+
+# 常量定义 - 计算器结果
+CalcNone	LITERAL1
+CalcDigit	LITERAL1
+CalcDecimal	LITERAL1
+CalcOperator	LITERAL1
+CalcEqual	LITERAL1
+CalcClear	LITERAL1
+CalcError	LITERAL1
+CalcFull	LITERAL1
 
 # 常量定义 - 按键
 KEYNone	LITERAL1
@@ -41,7 +135,6 @@ KEYMultiply	LITERAL1
 KEYDivide	LITERAL1
 
 # 常量定义 - 按键状态
-StaIdle	LITERAL1
 StaPressed	LITERAL1
 StaHolding	LITERAL1
 StaReleased	LITERAL1

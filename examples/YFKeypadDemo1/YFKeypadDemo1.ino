@@ -1,9 +1,9 @@
 /**
- * @file YFKeypadDemo.ino
+ * @file YFKeypadDemo1.ino
  * @brief YFROBOT 4x4矩阵键盘库示例程序
  * @author YFROBOT
  * @date 2026-01-14
- * @version 2.0.0
+ * @version 3.0.0
  *
  * 本示例演示了如何使用YFROBOT 4x4矩阵键盘库读取触发按键
  */
@@ -53,6 +53,7 @@ void setup() {
 void loop() {
   // 扫描键盘状态，必须在每次loop中调用
   Keypad.Tick();
+  // 只返回本次扫描新按下的键；按住不放不会重复返回
   char key_value = Keypad.GetPressedKey();
   if (key_value != '\0') {
     Serial.print("Current pressed key: ");

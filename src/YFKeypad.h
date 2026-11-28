@@ -47,6 +47,32 @@ class YFKeypad {
   };
 
   /**
+   * @enum KeyCode
+   * @brief 键值编号（数字常量），便于数值比较和图形化编程使用
+   * @note 编号与键面字符一一对应：
+   *       0 -> '0'，1~9 -> '1'~'9'，10 -> '*'，11 -> '#'，12~15 -> A~D
+   */
+  enum KeyCode : int8_t {
+    CodeNone = -1,  /**< 无按键（默认返回值） */
+    Code0 = 0,      /**< '0' */
+    Code1 = 1,      /**< '1' */
+    Code2 = 2,      /**< '2' */
+    Code3 = 3,      /**< '3' */
+    Code4 = 4,      /**< '4' */
+    Code5 = 5,      /**< '5' */
+    Code6 = 6,      /**< '6' */
+    Code7 = 7,      /**< '7' */
+    Code8 = 8,      /**< '8' */
+    Code9 = 9,      /**< '9' */
+    CodeAsterisk = 10,   /**< '*' */
+    CodeNumberSign = 11, /**< '#' */
+    CodeA = 12,          /**< 'A' */
+    CodeB = 13,          /**< 'B' */
+    CodeC = 14,          /**< 'C' */
+    CodeD = 15,          /**< 'D' */
+  };
+
+  /**
    * @enum KeyState
    * @brief 按键状态
    */
@@ -69,7 +95,7 @@ class YFKeypad {
   /**
    * @brief 构造函数
    * @param [in] wire TwoWire对象，默认为Wire
-   * @param [in] i2c_address 手势识别传感器I2C地址，默认值为0x65
+   * @param [in] i2c_address 键盘I2C地址，默认值为0x65
    */
   explicit YFKeypad(TwoWire& wire = Wire, const uint8_t i2c_address = DefAddress);
   
@@ -144,10 +170,45 @@ class YFKeypad {
   /**
    * @brief 获取当前按下的按键字符
    *
-   * @return 当前按下的按键字符
+   * @return 当前按下的按键字符，无按键按下返回 '\0'
+   * @note 只做查询，必须先调用 Tick() 扫描；只返回本次扫描新按下的键
    */
   char GetPressedKey() const;
   char GetPressedKey(YFKeypad::Mode mode) const;
+
+  /**
+   * @brief 获取当前按下按键的键值编号
+   *
+   * @return 返回值参考枚举 @ref KeyCode（0~9 为数字键，10 为 *，11 为 #，12~15 为 A~D），无按键按下时返回 -1（CodeNone）
+   * @note 该函数只做查询，需要先调用 Tick() 扫描键盘
+   */
+  int GetPressedKeyCode() const;
+
+  /**
+   * @brief 按当前键盘模式，把键值编号转换为对应字符
+   *
+   * @param [in] key_code 键值编号，参考枚举 @ref KeyCode
+   * @return 对应字符，编号非法时返回 '\0'
+   */
+  char KeyCodeToChar(int key_code) const;
+
+  /**
+   * @brief 按指定键盘模式，把键值编号转换为对应字符
+   *
+   * @param [in] key_code 键值编号，参考枚举 @ref KeyCode
+   * @param [in] mode 键盘模式，参考枚举 @ref Mode
+   * @return 对应字符，编号非法时返回 '\0'
+   */
+  char KeyCodeToChar(int key_code, Mode mode) const;
+
+  /**
+   * @brief 把字符转换为键值编号（与 KeyCodeToChar 互逆）
+   *
+   * @param [in] c 按键字符
+   * @param [in] mode 键盘模式，参考枚举 @ref Mode，默认普通模式
+   * @return 键值编号，无法匹配时返回 -1
+   */
+  static int CharToKeyCode(char c, Mode mode = ModeNor);
 
   /**
    * @brief 设置键盘模式

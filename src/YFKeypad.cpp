@@ -189,6 +189,81 @@ char YFKeypad::GetPressedKey(YFKeypad::Mode mode) const {
 }
 
 /**
+ * @brief 获取当前按下按键的键值编号
+ * @return 0~9 对应字符 0~9，10 '*'，11 '#'，12~15 A~D；无按键按下返回 -1
+ */
+int YFKeypad::GetPressedKeyCode() const {
+  const Key current_key = key_();
+  for (int i = 0; i < 16; i++) {
+    const Key key_bit = static_cast<Key>(1 << i);
+    if ((last_key_ & key_bit) == 0 && (current_key & key_bit) != 0) {
+      // 物理位序 0~8 为 KEY1~KEY9，位序 9 为 KEY0，10~15 为 * # A~D
+      if (i <= 8) {
+        return i + 1;  // KEY1~KEY9 -> 编号 1~9
+      }
+      if (i == 9) {
+        return Code0;  // KEY0 -> 编号 0
+      }
+      return i;        // * # A~D -> 编号 10~15
+    }
+  }
+  return CodeNone;
+}
+
+/**
+ * @brief 按当前键盘模式把键值编号转换为字符
+ */
+char YFKeypad::KeyCodeToChar(int key_code) const {
+  return KeyCodeToChar(key_code, mode_);
+}
+
+/**
+ * @brief 按指定键盘模式把键值编号转换为字符
+ */
+char YFKeypad::KeyCodeToChar(int key_code, YFKeypad::Mode mode) const {
+  if (key_code < 0 || key_code > 15) {
+    return '\0';
+  }
+  // 普通模式：0 1 2 3 4 5 6 7 8 9 * # A B C D
+  static const char kNormalMap[16] = {'0', '1', '2', '3', '4', '5', '6', '7',
+                                     '8', '9', '*', '#', 'A', 'B', 'C', 'D'};
+  // 计算器模式：0 1 2 3 4 5 6 7 8 9 . = + - * /
+  static const char kCalculatorMap[16] = {'0', '1', '2', '3', '4', '5', '6', '7',
+                                         '8', '9', '.', '=', '+', '-', '*', '/'};
+  return (mode == ModeCal) ? kCalculatorMap[key_code] : kNormalMap[key_code];
+}
+
+/**
+ * @brief 把字符转换为键值编号
+ */
+int YFKeypad::CharToKeyCode(char c, YFKeypad::Mode mode) {
+  // 数字键：编号与字符一致，0~9
+  if (c >= '0' && c <= '9') {
+    return c - '0';
+  }
+  if (mode == ModeCal) {
+    switch (c) {
+      case '.': return CodeAsterisk;   // 计算器模式下 * 键为小数点
+      case '=': return CodeNumberSign; // 计算器模式下 # 键为等号
+      case '+': return CodeA;
+      case '-': return CodeB;
+      case '*': return CodeC;
+      case '/': return CodeD;
+      default: return CodeNone;
+    }
+  }
+  switch (c) {
+    case '*': return CodeAsterisk;
+    case '#': return CodeNumberSign;
+    case 'A': return CodeA;
+    case 'B': return CodeB;
+    case 'C': return CodeC;
+    case 'D': return CodeD;
+    default: return CodeNone;
+  }
+}
+
+/**
  * @brief 设置键盘模式
  * @param mode 键盘模式，参考枚举 @ref Mode
  */

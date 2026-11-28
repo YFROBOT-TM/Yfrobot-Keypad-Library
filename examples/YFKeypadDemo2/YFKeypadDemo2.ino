@@ -1,9 +1,9 @@
 /**
- * @file YFKeypadDemo.ino
+ * @file YFKeypadDemo2.ino
  * @brief YFROBOT 4x4矩阵键盘库示例程序
  * @author YFROBOT
  * @date 2026-01-14
- * @version 2.0.0
+ * @version 3.0.0
  *
  * 本示例演示了如何使用YFROBOT 4x4矩阵键盘库检测按键状态
  * 包括按键按下、按住、释放和空闲状态
@@ -13,6 +13,9 @@
 
 // 创建YFKeypad对象，使用默认I2C接口(Wire)
 YFKeypad Keypad(Wire);
+
+// 辅助函数声明（便于非 Arduino IDE 环境直接编译）
+void checkAndPrintKeyState(YFKeypad::Key key, const char* keyName);
 
 void setup() {
   // 初始化串行通信，用于输出调试信息
